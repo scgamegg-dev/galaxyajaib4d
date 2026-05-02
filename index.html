@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAIB4D — MYSTERY BOX BONUS</title>
+    <link rel="icon" type="image/x-icon" href="https://imgora.xyz//uploads/1777240196_LOGO_4D-removebg-preview.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-purple: #b026ff;
+            --neon-pink: #ff006e;
+            --neon-blue: #0066ff;
+            --neon-violet: #8a2be2;
+            --gold: #ffd700;
+            --space-deep: #03001a;
+            --space-mid: #0a0033;
+            --space-light: #1a0066;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            overflow-x: hidden; 
+            font-family: 'Rajdhani', sans-serif; 
+            background: #03001a;
+            min-height: 100vh;
+        }
+
+        /* ========== GALAXY BACKGROUND 3D ========== */
+        .galaxy-bg {
+            position: fixed; 
+            inset: 0; 
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(176,38,255,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0,102,255,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(138,43,226,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 90%, rgba(255,0,110,0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 10%, rgba(0,240,255,0.25) 0%, transparent 50%),
+                linear-gradient(180deg, #03001a 0%, #0a0033 50%, #1a0066 100%);
+            overflow: hidden;
+        }
+
+        /* Nebula clouds */
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: nebula-drift 20s ease-in-out infinite;
+        }
+        @keyframes nebula-drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -30px) scale(1.2); }
+        }
+
+        /* 3D Stars - multi layer parallax */
+        .stars-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle3d {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+        
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle3d ease-in-out infinite;
+        }
+        
+        .star.cyan { background: #00f0ff; box-shadow: 0 0 6px #00f0ff, 0 0 12px #00f0ff; }
+        .star.purple { background: #b026ff; box-shadow: 0 0 6px #b026ff, 0 0 12px #b026ff; }
+        .star.pink { background: #ff006e; box-shadow: 0 0 6px #ff006e, 0 0 12px #ff006e; }
+        .star.gold { background: #ffd700; box-shadow: 0 0 6px #ffd700, 0 0 12px #ffd700; }
+        .star.white { background: white; box-shadow: 0 0 8px white, 0 0 16px rgba(255,255,255,0.5); }
+
+        /* Far stars (small, slow) */
+        .stars-far .star { width: 1px; height: 1px; }
+        /* Mid stars */
+        .stars-mid .star { width: 2px; height: 2px; }
+        /* Close stars (big, fast twinkle) */
+        .stars-close .star { width: 3px; height: 3px; }
+
+        /* Shooting stars */
+        @keyframes shooting-star {
+            0% { transform: translate(0, 0) rotate(-45deg); opacity: 0; }
+            10% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translate(-600px, 600px) rotate(-45deg); opacity: 0; }
+        }
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(180deg, transparent, #00f0ff, white);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00f0ff, 0 0 40px rgba(0,240,255,0.5);
+            animation: shooting-star 3s ease-out infinite;
+        }
+
+        /* Floating cosmic particles */
+        @keyframes cosmic-float {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: translateY(100vh) translateX(0) rotate(36deg) scale(1); }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-15vh) translateX(80px) rotate(360deg) scale(0.5); opacity: 0; }
+        }
+        .cosmic-particle {
+            position: fixed; 
+            pointer-events: none; 
+            z-index: 3;
+            border-radius: 50%;
+            animation: cosmic-float linear infinite;
+        }
+
+        /* Planet decorations */
+        @keyframes planet-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .planet {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .planet-1 {
+            width: 200px; height: 200px;
+            top: 10%; right: -50px;
+            background: radial-gradient(circle at 30% 30%, #ff006e, #8a2be2, #1a0066);
+            box-shadow: 0 0 80px rgba(255,0,110,0.4), inset -30px -30px 80px rgba(0,0,0,0.5);
+            opacity: 0.4;
+        }
+        .planet-2 {
+            width: 150px; height: 150px;
+            bottom: 15%; left: -40px;
+            background: radial-gradient(circle at 30% 30%, #00f0ff, #0066ff, #03001a);
+            box-shadow: 0 0 60px rgba(0,240,255,0.4), inset -25px -25px 60px rgba(0,0,0,0.5);
+            opacity: 0.4;
+        }
+
+        /* ========== UI LAYER ========== */
+        .ui-content { position: relative; z-index: 10; }
+
+        /* ========== NEON BUTTONS ========== */
+        .neon-btn {
+            position: relative; 
+            overflow: hidden; 
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif; 
+            font-weight: 700;
+            letter-spacing: 0.1em; 
+            transition: all 0.4s cubic-bezier(0.4, 0.2, 0.2, 1);
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            text-transform: uppercase;
+            border: none;
+        }
+        .neon-btn::before {
+            content: '';
+            position: absolute; 
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+        .neon-btn:hover::before { left: 140%; }
+        .neon-btn:hover { transform: translateY(-3px) scale(1.04); }
+        .neon-btn:active { transform: scale(0.96) !important; }
+
+        /* PRIMARY - Cyan Purple Gradient */
+        .neon-primary {
+            background: linear-gradient(135deg, rgba(0,240,255,0.2) 0%, rgba(176,38,255,0.3) 100%);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0,240,255,0.6);
+            box-shadow: 
+                0 0 30px rgba(0,240,255,0.4),
+                0 0 60px rgba(176,38,255,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0,240,255,0.8);
+        }
+        .neon-primary:hover {
+            background: linear-gradient(135deg, rgba(0,240,255,0.4) 0%, rgba(176,38,255,0.5) 100%);
+            border-color: rgba(0,240,255,1);
+            box-shadow: 
+                0 0 50px rgba(0,240,255,0.7),
+                0 0 100px rgba(176,38,255,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* DARK GLASS */
+        .neon-dark {
+            background: linear-gradient(135deg, rgba(10,0,51,0.8), rgba(3,0,26,0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(176,38,255,0.5);
+            box-shadow: 
+                0 0 20px rgba(176,38,255,0.3),
+                inset 0 1px 0 rgba(176,38,255,0.2);
+            color: #b026ff;
+            text-shadow: 0 0 8px rgba(176,38,255,0.6);
+        }
+        .neon-dark:hover {
+            background: linear-gradient(135deg, rgba(26,0,102,0.9), rgba(10,0,51,0.95));
+            border-color: rgba(176,38,255,0.9);
+            box-shadow: 
+                0 0 35px rgba(176,38,255,0.5),
+                inset 0 1px 0 rgba(176,38,255,0.4);
+            color: #d966ff;
+        }
+
+        /* GLASS - tertiary */
+        .neon-glass {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0,240,255,0.4);
+            color: #00f0ff;
+            text-shadow: 0 0 8px rgba(0,240,255,0.6);
+        }
+        .neon-glass:hover {
+            background: rgba(0,240,255,0.1);
+            border-color: rgba(0,240,255,0.8);
+            box-shadow: 0 0 30px rgba(0,240,255,0.4);
+            color: #80f8ff;
+        }
+
+        /* DANGER */
+        .neon-danger {
+            background: linear-gradient(135deg, rgba(255,0,110,0.3), rgba(3,0,26,0.8));
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,0,110,0.5);
+            color: #ff006e;
+            text-shadow: 0 0 8px rgba(255,0,110,0.6);
+        }
+        .neon-danger:hover {
+            background: linear-gradient(135deg, rgba(255,0,110,0.5), rgba(20,0,15,0.9));
+            border-color: rgba(255,0,110,0.9);
+            box-shadow: 0 0 35px rgba(255,0,110,0.5);
+        }
+
+        /* ========== 3D MYSTERY BOX ========== */
+        .box-container {
+            perspective: 1200px;
+            cursor: pointer;
+            width: 100%;
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .box-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(15deg);
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            animation: box-idle 4s ease-in-out infinite;
+        }
+
+        @keyframes box-idle {
+            0%, 100% { transform: rotateX(-15deg) rotateY(15deg) translateY(0); }
+            50% { transform: rotateX(-15deg) rotateY(25deg) translateY(-8px); }
+        }
+
+        .box-container:hover .box-3d {
+            animation: none;
+            transform: rotateX(-15deg) rotateY(35deg) translateY(-12px) scale(1.05);
+        }
+
+        .box-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Box faces with neon gradient */
+        .box-front {
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(0,240,255,0.4), transparent 60%),
+                linear-gradient(135deg, rgba(176,38,255,0.6), rgba(10,0,51,0.95));
+            border-color: #00f0ff;
+            box-shadow: 
+                0 0 30px rgba(0,240,255,0.6),
+                inset 0 0 40px rgba(176,38,255,0.3);
+            transform: translateZ(75px);
+        }
+        .box-back {
+            background: linear-gradient(135deg, rgba(176,38,255,0.6), rgba(10,0,51,0.95));
+            border-color: #b026ff;
+            box-shadow: 
+                0 0 30px rgba(176,38,255,0.6),
+                inset 0 0 40px rgba(0,240,255,0.3);
+            transform: translateZ(-75px) rotateY(180deg);
+        }
+        .box-right {
+            background: linear-gradient(135deg, rgba(0,240,255,0.5), rgba(10,0,51,0.95));
+            border-color: #00f0ff;
+            box-shadow: inset 0 0 40px rgba(176,38,255,0.4);
+            transform: rotateY(90deg) translateZ(75px);
+            width: 150px;
+            left: calc(50% - 75px);
+        }
+        .box-left {
+            background: linear-gradient(135deg, rgba(176,38,255,0.5), rgba(10,0,51,0.95));
+            border-color: #b026ff;
+            box-shadow: inset 0 0 40px rgba(0,240,255,0.4);
+            transform: rotateY(-90deg) translateZ(75px);
+            width: 150px;
+            left: calc(50% - 75px);
+        }
+        .box-top {
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(255,215,0,0.5), transparent 70%),
+                linear-gradient(135deg, rgba(0,240,255,0.5), rgba(176,38,255,0.7));
+            border-color: #ffd700;
+            box-shadow: 
+                0 0 40px rgba(255,215,0,0.6),
+                inset 0 0 30px rgba(255,215,0,0.4);
+            transform: rotateX(90deg) translateZ(75px);
+            height: 150px;
+            top: calc(50% - 75px);
+        }
+        .box-bottom {
+            background: linear-gradient(135deg, rgba(10,0,51,0.95), rgba(3,0,26,1));
+            border-color: #b026ff;
+            transform: rotateX(-90deg) translateZ(75px);
+            height: 150px;
+            top: calc(50% - 75px);
+        }
+
+        /* Box content - icon on front face */
+        .box-icon {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 60px;
+            background: linear-gradient(135deg, #ffd700, #ff006e, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 15px rgba(255,215,0,0.8));
+            animation: icon-pulse 2s ease-in-out infinite;
+        }
+        @keyframes icon-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255,215,0,0.8)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 30px rgba(255,215,0,1)) drop-shadow(0 0 50px rgba(0,240,255,0.6)); }
+        }
+
+        /* Box opening animation */
+        .box-3d.opening .box-top {
+            animation: lid-open 1s cubic-bezier(0.4, 0.2, 0.2, 1) forwards;
+        }
+        @keyframes lid-open {
+            0% { transform: rotateX(90deg) translateZ(75px); }
+            100% { transform: rotateX(180deg) translateZ(75px) translateY(-30px); }
+        }
+
+        .box-3d.opening {
+            animation: box-shake 0.5s ease-in-out 2, box-rise 1s ease-out 1s forwards;
+        }
+        @keyframes box-shake {
+            0%, 100% { transform: rotateX(-15deg) rotateY(15deg) translateX(0); }
+            25% { transform: rotateX(-15deg) rotateY(15deg) translateX(-5px); }
+            75% { transform: rotateX(-15deg) rotateY(15deg) translateX(5px); }
+        }
+        @keyframes box-rise {
+            0% { transform: rotateX(-15deg) rotateY(15deg) translateY(0) scale(1); }
+            100% { transform: rotateX(-15deg) rotateY(15deg) translateY(-30px) scale(1.1); }
+        }
+
+        /* Prize burst from box */
+        .prize-reveal {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px #ffd700,
+                0 0 20px #ffd700,
+                0 0 30px #ff006e;
+            white-space: nowrap;
+            opacity: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .prize-reveal.show {
+            animation: prize-burst 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes prize-burst {
+            0% { transform: translateX(-50%) translateY(20px) scale(0); opacity: 0; }
+            50% { transform: translateX(-50%) translateY(-40px) scale(1.3); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(-60px) scale(1); opacity: 1; }
+        }
+
+        /* Light beam from opened box */
+        .box-light-beam {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 200px;
+            background: linear-gradient(180deg, transparent, rgba(255,215,0,0.6), rgba(0,240,255,0.4));
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+            filter: blur(15px);
+        }
+        .box-3d.opening + .box-light-beam {
+            animation: beam-emerge 1s ease-out 0.5s forwards;
+        }
+        @keyframes beam-emerge {
+            0% { opacity: 0; height: 0; }
+            100% { opacity: 1; height: 250px; }
+        }
+
+        /* Disabled state */
+        .box-container.disabled {
+            pointer-events: none;
+            opacity: 0.3;
+            transition: opacity 0.5s;
+        }
+        .box-container.disabled .box-3d {
+            animation: none;
+            transform: rotateX(-15deg) rotateY(15deg) scale(0.9);
+        }
+
+        /* ========== GLASS PANELS ========== */
+        .galaxy-panel {
+            background: linear-gradient(135deg, rgba(10,0,51,0.7) 0%, rgba(3,0,26,0.9) 100%);
+            backdrop-filter: blur(28px);
+            border: 1px solid rgba(176,38,255,0.4);
+            box-shadow: 
+                0 8px 40px rgba(0,0,0,0.7),
+                0 0 30px rgba(176,38,255,0.2),
+                inset 0 1px 0 rgba(0,240,255,0.2);
+        }
+        .galaxy-panel-glow {
+            background: linear-gradient(135deg, rgba(176,38,255,0.15) 0%, rgba(3,0,26,0.9) 100%);
+            backdrop-filter: blur(28px);
+            border: 1px solid rgba(0,240,255,0.5);
+            box-shadow: 
+                0 8px 40px rgba(0,0,0,0.6),
+                0 0 40px rgba(0,240,255,0.3),
+                0 0 60px rgba(176,38,255,0.2),
+                inset 0 1px 0 rgba(0,240,255,0.3);
+        }
+
+        /* ========== MARQUEE ========== */
+        @keyframes marquee { 
+            0% { transform: translateX(100%); } 
+            100% { transform: translateX(-100%); } 
+        }
+        .animate-marquee { 
+            display: inline-block; 
+            animation: marquee 40s linear infinite; 
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes pulse-neon {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 
+                    0 0 30px rgba(0,240,255,0.5),
+                    0 0 60px rgba(176,38,255,0.4);
+            }
+            50% { 
+                transform: scale(1.04); 
+                box-shadow: 
+                    0 0 60px rgba(0,240,255,0.9),
+                    0 0 100px rgba(176,38,255,0.7);
+            }
+        }
+        .animate-pulse-neon { animation: pulse-neon 2.5s ease-in-out infinite; }
+
+        @keyframes bounce-chat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-chat { animation: bounce-chat 2s ease-in-out infinite; }
+
+        @keyframes glow-frame {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 30px rgba(0,240,255,0.4), 
+                    0 0 60px rgba(176,38,255,0.3); 
+            }
+            50% { 
+                box-shadow: 
+                    0 0 50px rgba(0,240,255,0.8), 
+                    0 0 100px rgba(176,38,255,0.5); 
+            }
+        }
+        .animate-glow { animation: glow-frame 3s ease-in-out infinite; }
+
+        /* ========== SOUND BUTTONS ========== */
+        @keyframes sound-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0,240,255,0.5); }
+            50% { box-shadow: 0 0 35px rgba(0,240,255,0.9), 0 0 60px rgba(176,38,255,0.5); }
+        }
+        .neon-sound {
+            background: linear-gradient(135deg, rgba(10,0,51,0.85), rgba(3,0,26,0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,240,255,0.5);
+            box-shadow: 0 0 15px rgba(0,240,255,0.3);
+            color: #00f0ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .neon-sound.playing { animation: sound-pulse 1.8s ease-in-out infinite; }
+        .neon-sound:hover {
+            background: linear-gradient(135deg, rgba(176,38,255,0.3), rgba(3,0,26,0.8));
+            border-color: rgba(0,240,255,0.9);
+            color: #80f8ff;
+            transform: scale(1.08);
+        }
+
+        /* ========== FLYING ELEMENTS ========== */
+        @keyframes elem-fly {
+            0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-100px) scale(2) rotate(360deg); }
+        }
+        .fly-elem { 
+            position: fixed; 
+            font-size: 24px; 
+            pointer-events: none; 
+            z-index: 100; 
+            animation: elem-fly 1.8s ease-out forwards;
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+
+        /* ========== RIPPLE ========== */
+        @keyframes ripple-expand { to { transform: scale(4); opacity: 0; } }
+        .ripple {
+            position: absolute; 
+            border-radius: 50%;
+            background: rgba(0,240,255,0.5);
+            transform: scale(0); 
+            animation: ripple-expand 0.7s linear;
+            pointer-events: none;
+        }
+
+        /* Input style */
+        .neon-input {
+            background: rgba(3,0,26,0.6);
+            border: 2px solid rgba(0,240,255,0.4);
+            backdrop-filter: blur(15px);
+            color: #00f0ff;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 8px rgba(0,240,255,0.5);
+        }
+        .neon-input:focus { 
+            border-color: rgba(0,240,255,1); 
+            box-shadow: 0 0 30px rgba(0,240,255,0.5);
+            background: rgba(10,0,51,0.7);
+        }
+        .neon-input::placeholder { color: rgba(0,240,255,0.4); }
+
+        /* Decorative divider */
+        .neon-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .neon-divider .line {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, rgba(0,240,255,0.8), transparent);
+        }
+        .neon-divider .symbol {
+            color: #00f0ff;
+            font-size: 18px;
+            text-shadow: 0 0 10px #00f0ff;
+        }
+
+        /* Shimmer text */
+        @keyframes text-shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .neon-text-shimmer {
+            background: linear-gradient(90deg, #00f0ff 0%, #b026ff 25%, #ff006e 50%, #ffd700 75%, #00f0ff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: text-shimmer 4s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(0,240,255,0.5));
+        }
+
+        /* Box grid stagger animation */
+        @keyframes box-appear {
+            0% { opacity: 0; transform: translateY(60px) scale(0.7) rotateY(180deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+        }
+        .box-container { 
+            animation: box-appear 0.7s ease-out backwards; 
+        }
+
+        /* Selected/winner box */
+        .box-3d.winner {
+            animation: winner-float 2s ease-in-out infinite !important;
+        }
+        @keyframes winner-float {
+            0%, 100% { 
+                transform: rotateX(-15deg) rotateY(15deg) translateY(-30px) scale(1.1);
+                filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
+            }
+            50% { 
+                transform: rotateX(-15deg) rotateY(45deg) translateY(-50px) scale(1.15);
+                filter: drop-shadow(0 0 50px rgba(255,215,0,1)) drop-shadow(0 0 80px rgba(255,0,110,0.6));
+            }
+        }
+
+        /* Confetti burst */
+        @keyframes confetti-fall {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; }
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 200;
+            animation: confetti-fall 2s ease-out forwards;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            .box-icon { font-size: 40px; }
+            .box-front, .box-back { box-shadow: 0 0 20px rgba(0,240,255,0.5), inset 0 0 25px rgba(176,38,255,0.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Galaxy Background -->
+    <div class="galaxy-bg">
+        <div class="nebula" style="width:400px;height:400px;top:10%;left:5%;background:#b026ff;animation-delay:0s;"></div>
+        <div class="nebula" style="width:500px;height:500px;top:50%;right:10%;background:#00f0ff;animation-delay:5s;"></div>
+        <div class="nebula" style="width:350px;height:350px;bottom:10%;left:30%;background:#ff006e;animation-delay:10s;"></div>
+    </div>
+
+    <!-- Planets -->
+    <div class="planet planet-1"></div>
+    <div class="planet planet-2"></div>
+
+    <!-- 3D Stars (multi-layer parallax) -->
+    <div class="stars-layer stars-far" id="starsFar"></div>
+    <div class="stars-layer stars-mid" id="starsMid"></div>
+    <div class="stars-layer stars-close" id="starsClose"></div>
+
+    <!-- Shooting stars -->
+    <div id="shootingStarLayer"></div>
+
+    <!-- Cosmic Particles -->
+    <div id="particleLayer"></div>
+
+    <!-- Running Text -->
+    <div class="ui-content fixed top-0 left-0 right-0 overflow-hidden z-10"
+         style="background:linear-gradient(90deg,rgba(3,0,26,0.85),rgba(10,0,51,0.9),rgba(3,0,26,0.85));backdrop-filter:blur(15px);border-bottom:1px solid rgba(0,240,255,0.4);padding:10px 0;">
+        <div class="animate-marquee whitespace-nowrap">
+            <span id="winnerText" class="text-sm font-bold" style="color:#00f0ff;font-family:'Orbitron',sans-serif;letter-spacing:0.05em;text-shadow:0 0 10px #00f0ff;"></span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <button id="soundToggle" class="ui-content neon-sound fixed top-16 right-4 p-3 rounded-full z-10 text-xl" style="width:48px;height:48px;">
+        <span id="soundIcon">🔊</span>
+    </button>
+    <button id="musicToggle" class="ui-content neon-sound fixed top-32 right-4 p-3 rounded-full z-10 text-xl" style="width:48px;height:48px;">
+        <span id="musicIcon">🎵</span>
+    </button>
+
+    <!-- Member Counter -->
+    <div class="ui-content fixed top-16 left-4 galaxy-panel-glow px-5 py-3 rounded-2xl z-10 animate-glow">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 rounded-full" style="background:#00f0ff;box-shadow:0 0 12px #00f0ff;animation:twinkle3d 1.5s ease-in-out infinite;"></div>
+            <div style="font-family:'Orbitron',sans-serif;">
+                <div style="font-size:10px;color:rgba(0,240,255,0.7);letter-spacing:0.2em;">PLAYERS ONLINE</div>
+                <div style="font-size:22px;color:#00f0ff;font-weight:900;text-shadow:0 0 10px #00f0ff;" id="memberCount">1,357</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Chat -->
+    <button id="liveChatBtn" class="ui-content neon-btn neon-primary fixed bottom-6 right-6 py-3 px-5 rounded-full z-20 animate-bounce-chat" style="font-size:14px;">
+        <div class="flex flex-col items-center gap-1">
+            <span class="text-2xl">💬</span>
+            <span class="text-xs whitespace-nowrap">LIVE CHAT 24/7</span>
+        </div>
+    </button>
+
+    <!-- App -->
+    <div id="app" class="ui-content min-h-screen flex items-center justify-center p-4 pt-24 pb-24" style="z-index:10;"></div>
+
+    <!-- Prize Modal -->
+    <div id="prizeModal" class="hidden fixed inset-0 z-50 overflow-y-auto" style="background:rgba(3,0,26,0.92);backdrop-filter:blur(10px);">
+        <div class="min-h-screen flex items-center justify-center p-4 py-8">
+            <div class="galaxy-panel-glow rounded-3xl p-6 md:p-8 max-w-2xl w-full">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold mb-2 neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.1em;">
+                        ✦ DAFTAR HADIAH ✦
+                    </h2>
+                    <div class="neon-divider">
+                        <div class="line"></div>
+                        <span class="symbol">◆</span>
+                        <div class="line"></div>
+                    </div>
+                    <p style="color:rgba(0,240,255,0.7);font-size:13px;letter-spacing:0.1em;font-family:'Orbitron',sans-serif;">HADIAH BONUS MENANTI ANDA</p>
+                </div>
+                <div id="prizeList" class="grid grid-cols-2 gap-4 mb-6"></div>
+                <button id="closePrizeModal" class="neon-btn neon-danger w-full py-4 rounded-xl text-xl">✕ TUTUP</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ========== STARFIELD 3D (multi-layer) ==========
+    (function() {
+        const colors = ['white', 'cyan', 'purple', 'pink', 'gold'];
+        const layers = [
+            { id: 'starsFar', count: 100, durMin: 4, durMax: 8 },
+            { id: 'starsMid', count: 60, durMin: 2.5, durMax: 5 },
+            { id: 'starsClose', count: 30, durMin: 1.5, durMax: 3 }
+        ];
+        layers.forEach(layer => {
+            const el = document.getElementById(layer.id);
+            for (let i = 0; i < layer.count; i++) {
+                const s = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                s.className = `star ${color}`;
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.animationDuration = (layer.durMin + Math.random() * (layer.durMax - layer.durMin)) + 's';
+                s.style.animationDelay = Math.random() * 5 + 's';
+                el.appendChild(s);
+            }
+        });
+    })();
+
+    // ========== SHOOTING STARS ==========
+    function spawnShootingStar() {
+        const layer = document.getElementById('shootingStarLayer');
+        const s = document.createElement('div');
+        s.className = 'shooting-star';
+        s.style.top = (Math.random() * 50) + '%';
+        s.style.right = (Math.random() * 30) + '%';
+        s.style.animationDuration = (2 + Math.random() * 2) + 's';
+        layer.appendChild(s);
+        setTimeout(() => s.remove(), 5000);
+    }
+    setInterval(spawnShootingStar, 4000);
+    setTimeout(spawnShootingStar, 1000);
+
+    // ========== COSMIC PARTICLES ==========
+    function spawnParticle() {
+        const layer = document.getElementById('particleLayer');
+        const p = document.createElement('div');
+        p.className = 'cosmic-particle';
+        const size = 3 + Math.random() * 6;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.bottom = '-20px';
+        const colors = [
+            'radial-gradient(circle, #00f0ff, #0066ff)',
+            'radial-gradient(circle, #b026ff, #8a2be2)',
+            'radial-gradient(circle, #ff006e, #b026ff)',
+            'radial-gradient(circle, #ffd700, #ff8c00)',
+            'radial-gradient(circle, white, #00f0ff)'
+        ];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        p.style.background = color;
+        p.style.boxShadow = '0 0 10px currentColor';
+        const dur = 8 + Math.random() * 12;
+        p.style.animationDuration = dur + 's';
+        p.style.animationDelay = (Math.random() * 3) + 's';
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), (dur + 4) * 1000);
+    }
+    for (let i = 0; i < 20; i++) setTimeout(() => spawnParticle(), Math.random() * 4000);
+    setInterval(spawnParticle, 700);
+
+    // ========== EPIC SPACE MUSIC ==========
+    let audioCtx = null, musicPlaying = false, musicTimer = null;
+    function getCtx() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        return audioCtx;
+    }
+    const N = { 
+        C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196, A3:220, B3:246.94, 
+        C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, 
+        C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880, B5:987.77,
+        C6:1046.5
+    };
+    
+    // Epic cosmic synthwave melody
+    const MELODY = [
+        {n:'A4',d:.5},{n:'C5',d:.25},{n:'E5',d:.25},{n:'A5',d:.5},{n:'E5',d:.5},
+        {n:'C5',d:.5},{n:'A4',d:.5},{n:'E4',d:1},
+        {n:'G4',d:.5},{n:'B4',d:.25},{n:'D5',d:.25},{n:'G5',d:.5},{n:'D5',d:.5},
+        {n:'B4',d:.5},{n:'G4',d:.5},{n:'D4',d:1},
+        {n:'F4',d:.5},{n:'A4',d:.25},{n:'C5',d:.25},{n:'F5',d:.5},{n:'C5',d:.5},
+        {n:'A4',d:.5},{n:'F4',d:.5},{n:'C4',d:1},
+        {n:'E5',d:.25},{n:'D5',d:.25},{n:'C5',d:.25},{n:'B4',d:.25},
+        {n:'A4',d:.5},{n:'E5',d:.5},{n:'A5',d:1},
+    ];
+    
+    function pNote(f,t,dur,type,vol,ctx){ 
+        const o=ctx.createOscillator(),g=ctx.createGain(); 
+        o.connect(g); g.connect(ctx.destination); 
+        o.type=type; o.frequency.value=f; 
+        g.gain.setValueAtTime(0,t); 
+        g.gain.linearRampToValueAtTime(vol,t+.03); 
+        g.gain.setValueAtTime(vol,t+dur*.7); 
+        g.gain.linearRampToValueAtTime(0,t+dur); 
+        o.start(t); o.stop(t+dur+.05); 
+    }
+    function pBell(f,t,ctx){ 
+        [1,2.4,3.8,5.2].forEach(r=>{ 
+            const o=ctx.createOscillator(),g=ctx.createGain(); 
+            o.connect(g); g.connect(ctx.destination); 
+            o.type='sine'; o.frequency.value=f*r; 
+            g.gain.setValueAtTime(.04,t); 
+            g.gain.exponentialRampToValueAtTime(.001,t+2.5); 
+            o.start(t); o.stop(t+2.6); 
+        }); 
+    }
+    
+    function scheduleLoop(){
+        if(!musicPlaying)return;
+        const ctx=getCtx(), bpm=90, beat=60/bpm, start=ctx.currentTime+.05;
+        let t=start;
+        // Main melody (sawtooth for synthwave)
+        MELODY.forEach(note=>{ 
+            pNote(N[note.n],t,note.d*beat*.85,'sawtooth',.06,ctx); 
+            pNote(N[note.n],t,note.d*beat*.85,'sine',.05,ctx); 
+            t+=note.d*beat; 
+        });
+        // Harmony layer (octave down)
+        let ht=start; 
+        MELODY.forEach(note=>{ 
+            pNote(N[note.n]*0.5,ht,note.d*beat*.7,'triangle',.05,ctx); 
+            ht+=note.d*beat; 
+        });
+        // Bass line
+        const bass=[
+            {n:'A3',d:2},{n:'E3',d:2},{n:'G3',d:2},{n:'D3',d:2},
+            {n:'F3',d:2},{n:'C3',d:2},{n:'A3',d:1},{n:'E3',d:1}
+        ];
+        let bt=start; 
+        bass.forEach(note=>{ 
+            pNote(N[note.n],bt,note.d*beat*.85,'sine',.07,ctx); 
+            pNote(N[note.n]*0.5,bt,note.d*beat*.85,'sawtooth',.04,ctx); 
+            bt+=note.d*beat; 
+        });
+        // Bells on accents
+        const totalBeats = MELODY.reduce((s,n)=>s+n.d,0);
+        for(let i=0;i<totalBeats;i+=4){ 
+            pBell(N['A5'],start+i*beat,ctx); 
+        }
+        const loopDur=MELODY.reduce((s,n)=>s+n.d*beat,0);
+        musicTimer=setTimeout(scheduleLoop,(loopDur-.3)*1000);
+    }
+    function startMusic(){ 
+        if(musicPlaying)return; 
+        musicPlaying=true; 
+        scheduleLoop(); 
+        document.getElementById('musicIcon').textContent='🎶'; 
+        document.getElementById('musicToggle').classList.add('playing'); 
+    }
+    function stopMusic(){ 
+        musicPlaying=false; 
+        clearTimeout(musicTimer); 
+        document.getElementById('musicIcon').textContent='🎵'; 
+        document.getElementById('musicToggle').classList.remove('playing'); 
+    }
+
+    // ========== RIPPLE ==========
+    function addRipple(btn, e) {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX||r.left+r.width/2)-r.left, y = (e.clientY||r.top+r.height/2)-r.top;
+        const size = Math.max(r.width,r.height);
+        const rip = document.createElement('span'); rip.className='ripple';
+        rip.style.cssText=`width:${size}px;height:${size}px;left:${x-size/2}px;top:${y-size/2}px;`;
+        btn.appendChild(rip); rip.addEventListener('animationend',()=>rip.remove());
+    }
+    document.addEventListener('click',e=>{ 
+        const btn=e.target.closest('.neon-btn,.neon-sound'); 
+        if(btn)addRipple(btn,e); 
+    });
+
+    // Flying neon elements
+    function spawnFly(x, y, color) {
+        const symbols = ['✦','★','◆','♦','◈','✧','⬢','⬡','★','✦'];
+        const colors = ['#00f0ff','#b026ff','#ff006e','#ffd700','#ffffff'];
+        const el = document.createElement('div'); 
+        el.className = 'fly-elem';
+        el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.color = color || colors[Math.floor(Math.random()*colors.length)];
+        el.style.left=x+'px'; el.style.top=y+'px';
+        document.body.appendChild(el); 
+        el.addEventListener('animationend',()=>el.remove());
+    }
+
+    // Confetti burst
+    function spawnConfetti(x, y) {
+        const colors = ['#00f0ff','#b026ff','#ff006e','#ffd700','#ffffff','#8a2be2'];
+        for (let i = 0; i < 40; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = x + 'px';
+            c.style.top = y + 'px';
+            c.style.background = colors[Math.floor(Math.random()*colors.length)];
+            c.style.boxShadow = `0 0 10px ${c.style.background}`;
+            const angle = (Math.random() * Math.PI * 2);
+            const dist = 100 + Math.random() * 200;
+            c.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+            c.style.setProperty('--ty', Math.sin(angle) * dist + 200 + 'px');
+            c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+            c.style.animationDuration = (1.5 + Math.random()) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+    }
+
+    // Ambient flies when music on
+    setInterval(() => { 
+        if(musicPlaying) spawnFly(Math.random()*window.innerWidth, window.innerHeight*.3+Math.random()*window.innerHeight*.4); 
+    }, 1000);
+
+    // ========== MAIN APP ==========
+    const prizes = [
+        {name:'Saldo 100rb',value:'Rp 100.000',icon:'💎'},
+        {name:'Saldo 150rb',value:'Rp 150.000',icon:'💎'},
+        {name:'Saldo 200rb',value:'Rp 200.000',icon:'💰'},
+        {name:'Saldo 350rb',value:'Rp 350.000',icon:'💰'},
+        {name:'Saldo 500rb',value:'Rp 500.000',icon:'👑'},
+        {name:'Saldo 1 Juta',value:'Rp 1.000.000',icon:'🏆'},
+    ];
+    let stage='welcome', userId='';
+    let claimedUsers=JSON.parse(localStorage.getItem("CLAIMED_USERS_GALAXY"))||[];
+    let soundEnabled=true;
+
+    function generateUsername(){ 
+        const p=['user_','member_','player_','lucky_','winner_','vip_','star_','cosmic_','nova_']; 
+        return p[Math.floor(Math.random()*p.length)]+'***'+Math.floor(Math.random()*100).toString().padStart(2,'0'); 
+    }
+
+    function updateWinnerText(){
+        let text='';
+        const sym=['✦','★','◆','♦','◈','✧','⬢','⬡','💎','🏆'];
+        for(let i=0;i<8;i++) text+=`${sym[Math.floor(Math.random()*sym.length)]} Selamat kepada ${generateUsername()} mendapatkan ${prizes[Math.floor(Math.random()*prizes.length)].value}!  `;
+        document.getElementById('winnerText').textContent=text;
+    }
+
+    function playSound(type){
+        if(!soundEnabled)return;
+        const ctx=getCtx();
+        if(type==='click') {
+            pNote(800,ctx.currentTime,.08,'sine',.15,ctx);
+            pNote(1200,ctx.currentTime+.02,.06,'sine',.1,ctx);
+        }
+        else if(type==='hover') {
+            pNote(600,ctx.currentTime,.06,'sine',.08,ctx);
+        }
+        else if(type==='open') {
+            // Box opening sound - whoosh + chime
+            for(let i=0;i<5;i++){
+                pNote(200+i*200,ctx.currentTime+i*0.05,.15,'sawtooth',.08,ctx);
+            }
+            setTimeout(()=>{
+                pNote(1046.5,ctx.currentTime,.4,'triangle',.1,ctx);
+                pNote(1318.5,ctx.currentTime+.1,.4,'triangle',.08,ctx);
+            },300);
+        }
+        else if(type==='win') {
+            // Epic win fanfare
+            [523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>
+                setTimeout(()=>{
+                    pNote(f,ctx.currentTime,.5,'triangle',.13,ctx);
+                    pNote(f*2,ctx.currentTime,.5,'sine',.06,ctx);
+                },i*100)
+            );
+        }
+    }
+
+    // ===== RENDER =====
+    function renderWelcome(){
+        return `
+        <div class="text-center relative" style="max-width:680px;width:100%;">
+            <!-- Logo Header -->
+            <div class="galaxy-panel-glow rounded-3xl p-6 md:p-8 mb-7 animate-glow">
+                <div class="text-xs font-bold mb-2" style="color:rgba(0,240,255,0.8);letter-spacing:0.3em;font-family:'Orbitron',sans-serif;">✦ KHUSUS AKUN BARU ✦</div>
+                <div class="text-5xl md:text-7xl font-bold neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.05em;">
+                    AJAIB4D
+                </div>
+                <div class="neon-divider">
+                    <div class="line"></div>
+                    <span class="symbol">◈</span>
+                    <div class="line"></div>
+                </div>
+                <div class="text-xs" style="color:rgba(0,240,255,0.7);letter-spacing:0.25em;font-family:'Orbitron',sans-serif;">CLAIM BONUS NEW MEMBER</div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-6xl font-bold mb-2 neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.05em;">
+                MYSTERY BOX BONUS
+            </h1>
+            <div class="neon-divider mb-5">
+                <div class="line"></div>
+                <span class="symbol">◆ ◈ ◆</span>
+                <div class="line"></div>
+            </div>
+
+            <!-- Description -->
+            <div class="galaxy-panel rounded-2xl p-5 mb-7 mx-auto" style="max-width:520px;">
+                <p class="text-lg font-medium leading-relaxed" style="color:#00f0ff;font-family:'Orbitron',sans-serif;letter-spacing:0.05em;text-shadow:0 0 10px rgba(0,240,255,0.5);">
+                    🎁 BUKA KOTAK MISTERI AJAIB4D 🎁<br/>
+                    <span class="neon-text-shimmer" style="font-weight:900;font-size:1.1em;">PILIH 1 DARI 6 MYSTERY BOX</span><br/>
+                    <span style="font-size:13px;color:rgba(176,38,255,0.9);letter-spacing:0.15em;text-shadow:0 0 8px rgba(176,38,255,0.6);">Raih Bonus Spektakuler — Buka sekarang!</span>
+                </p>
+            </div>
+
+            <!-- Buttons -->
+            <button id="showPrizesBtn" class="neon-btn neon-glass py-4 px-10 rounded-full text-base mb-4" style="display:inline-block;">
+                ◈ LIST HADIAH BONUS
+            </button>
+            <br/>
+            <button id="startBtn" class="neon-btn neon-primary py-5 px-14 rounded-full text-xl animate-pulse-neon" style="display:inline-block;margin-top:8px;">
+                ✦ CLAIM BONUS DISINI ✦
+            </button>
+        </div>`;
+    }
+
+    function renderInput(){
+        return `
+        <div class="relative" style="width:100%;max-width:460px;">
+            <div class="galaxy-panel-glow rounded-3xl p-8">
+                <div class="text-center mb-6">
+                    <div class="text-5xl mb-3" style="filter:drop-shadow(0 0 15px rgba(0,240,255,0.8));">🌌</div>
+                    <h2 class="text-2xl font-bold mb-1 neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.1em;">VERIFIKASI USER ID</h2>
+                    <div class="neon-divider">
+                        <div class="line"></div>
+                        <span class="symbol">✦</span>
+                        <div class="line"></div>
+                    </div>
+                    <p style="color:rgba(0,240,255,0.7);font-size:12px;letter-spacing:0.15em;font-family:'Orbitron',sans-serif;">UNTUK KLAIM HADIAH ANDA</p>
+                </div>
+                <input type="text" id="userIdInput" placeholder="Contoh: user_***88"
+                    class="neon-input w-full px-5 py-4 rounded-xl mb-4 text-lg font-bold"
+                    style="width:100%;text-align:center;letter-spacing:0.1em;">
+                <div id="errorMsg" class="hidden px-4 py-3 rounded-lg mb-4 text-sm font-bold text-center"
+                     style="background:rgba(255,0,110,0.2);border:1px solid rgba(255,0,110,0.5);color:#ff006e;font-family:'Orbitron',sans-serif;letter-spacing:0.05em;text-shadow:0 0 8px rgba(255,0,110,0.5);"></div>
+                <button id="continueBtn" class="neon-btn neon-primary w-full py-4 rounded-xl text-lg">✦ LANJUTKAN</button>
+            </div>
+        </div>`;
+    }
+
+    function renderBoxSelection(){
+        // 6 mystery boxes in a 3x2 grid
+        let boxes='';
+        for(let i=0;i<6;i++){
+            boxes+=`
+            <div class="box-container" data-index="${i}" style="animation-delay:${i*0.12}s;">
+                <div class="box-3d">
+                    <div class="box-face box-front">
+                        <div class="box-icon">?</div>
+                    </div>
+                    <div class="box-face box-back"></div>
+                    <div class="box-face box-right"></div>
+                    <div class="box-face box-left"></div>
+                    <div class="box-face box-top"></div>
+                    <div class="box-face box-bottom"></div>
+                </div>
+                <div class="box-light-beam"></div>
+                <div class="prize-reveal"></div>
+            </div>`;
+        }
+        return `
+        <div class="text-center relative" style="width:100%;">
+            <div class="galaxy-panel-glow rounded-2xl p-5 mb-7 inline-block">
+                <h2 class="text-xl md:text-2xl font-bold neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.1em;">
+                    ◈ PILIH 1 MYSTERY BOX UNTUK CLAIM BONUS ◈
+                </h2>
+                <div class="neon-divider">
+                    <div class="line"></div>
+                    <span class="symbol">◆</span>
+                    <div class="line"></div>
+                </div>
+                <p style="color:rgba(0,240,255,0.7);font-size:11px;letter-spacing:0.2em;font-family:'Orbitron',sans-serif;">HADIAH DARI 100 RB SAMPAI 1 JUTAAN</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mx-auto" style="max-width:680px;">${boxes}</div>
+            <div class="mt-8 text-xs" style="color:rgba(176,38,255,0.8);letter-spacing:0.2em;font-family:'Orbitron',sans-serif;text-shadow:0 0 8px rgba(176,38,255,0.5);">
+                ✦ EVENT TERBATAS KHUSUS PENGGUNA BARU ✦
+            </div>
+        </div>`;
+    }
+
+    function renderResult(prize){
+        const uid=localStorage.getItem("USER_ID_GALAXY")||"Unknown";
+        return `
+        <div class="relative" style="width:100%;max-width:460px;">
+            <div class="galaxy-panel-glow rounded-3xl p-8 md:p-10 text-center">
+                <div class="absolute top-4 left-4 rounded-xl font-bold px-3 py-2 text-xs"
+                     style="background:rgba(3,0,26,0.7);border:1px solid rgba(0,240,255,0.5);color:#00f0ff;backdrop-filter:blur(10px);font-family:'Orbitron',sans-serif;letter-spacing:0.1em;text-shadow:0 0 6px rgba(0,240,255,0.5);">
+                    ID: ${uid}
+                </div>
+                <div class="text-7xl mb-4 mt-8" style="animation:icon-pulse 1.2s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,215,0,0.9));">${prize.icon}</div>
+                <div class="text-xl mb-1" style="color:#00f0ff;font-family:'Orbitron',sans-serif;letter-spacing:0.2em;text-shadow:0 0 10px rgba(0,240,255,0.6);">CONGRATULATIONS!</div>
+                <h2 class="text-4xl font-bold mb-3 neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.05em;">SELAMAT! ✦</h2>
+                <div class="neon-divider mb-4">
+                    <div class="line"></div>
+                    <span class="symbol">◈</span>
+                    <div class="line"></div>
+                </div>
+                <p class="text-base mb-4" style="color:rgba(0,240,255,0.8);font-family:'Orbitron',sans-serif;letter-spacing:0.1em;">ANDA MEMENANGKAN:</p>
+                <div class="rounded-2xl mb-5 py-6 px-6" style="background:linear-gradient(135deg,rgba(0,240,255,0.2),rgba(176,38,255,0.3),rgba(3,0,26,0.7));border:2px solid rgba(255,215,0,0.6);box-shadow:0 0 40px rgba(0,240,255,0.4),0 0 60px rgba(176,38,255,0.3),inset 0 1px 0 rgba(255,215,0,0.3);">
+                    <p class="text-3xl font-bold neon-text-shimmer" style="font-family:'Orbitron',sans-serif;letter-spacing:0.05em;">${prize.value}</p>
+                </div>
+                <p class="text-xs mb-5" style="color:rgba(176,38,255,0.9);letter-spacing:0.2em;font-family:'Orbitron',sans-serif;text-shadow:0 0 8px rgba(176,38,255,0.5);">◈ COSMIC LUCKY WINNER ◈</p>
+                <button id="claimBtn" class="neon-btn neon-primary w-full py-4 rounded-xl text-lg mb-3">✦ KLAIM HADIAH SEKARANG</button>
+                <button id="resetBtn" class="neon-btn neon-glass w-full py-3 rounded-xl text-sm">♻ KEMBALI KE BERANDA</button>
+            </div>
+        </div>`;
+    }
+
+    function render(){
+        const app=document.getElementById('app');
+        if(stage==='welcome'){
+            app.innerHTML=renderWelcome();
+            document.getElementById('startBtn').onclick=e=>{ 
+                playSound('click'); 
+                spawnFly(e.clientX,e.clientY); 
+                stage='input'; render(); 
+            };
+            document.getElementById('showPrizesBtn').onclick=e=>{ playSound('click'); showPrizeModal(); };
+        } else if(stage==='input'){
+            app.innerHTML=renderInput();
+            document.getElementById('continueBtn').onclick=e=>{
+                playSound('click');
+                const v=document.getElementById('userIdInput').value.trim();
+                const err=document.getElementById('errorMsg');
+                if(!v){ err.textContent='⚠ MASUKKAN USER ID ANDA!'; err.classList.remove('hidden'); return; }
+                const n=v.toLowerCase();
+                if(claimedUsers.includes(n)){ err.textContent='⚠ USER ID INI SUDAH MENGKLAIM HADIAH!'; err.classList.remove('hidden'); return; }
+                userId=n; localStorage.setItem("USER_ID_GALAXY",userId);
+                claimedUsers.push(n); localStorage.setItem("CLAIMED_USERS_GALAXY",JSON.stringify(claimedUsers));
+                stage='select'; render();
+            };
+            document.getElementById('userIdInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') document.getElementById('continueBtn').click();
+            });
+        } else if(stage==='select'){
+            app.innerHTML=renderBoxSelection();
+            
+            // Saldo prizes that can be won
+            const rp=[
+                {name:'Saldo 1 Juta',value:'Rp 1.000.000',icon:'🏆'},
+                {name:'Saldo 500rb',value:'Rp 500.000',icon:'👑'},
+                {name:'Saldo 500rb',value:'Rp 500.000',icon:'👑'},
+                {name:'Saldo 1 Juta',value:'Rp 1.000.000',icon:'🏆'}
+            ];
+            
+            document.querySelectorAll('.box-container').forEach((box)=>{
+                box.addEventListener('mouseenter', () => {
+                    if (!box.dataset.opened) playSound('hover');
+                });
+                
+                box.onclick=function(e){
+                    if (this.dataset.opened === 'true') return;
+                    this.dataset.opened = 'true';
+                    
+                    playSound('open');
+                    
+                    // Disable all other boxes
+                    document.querySelectorAll('.box-container').forEach(b=>{
+                        if (b !== this) {
+                            b.classList.add('disabled');
+                        }
+                    });
+                    
+                    // Pick a random prize
+                    const prize = rp[Math.floor(Math.random()*rp.length)];
+                    
+                    // Open the box
+                    const box3d = this.querySelector('.box-3d');
+                    box3d.classList.add('opening');
+                    
+                    // Show prize after lid opens
+                    setTimeout(() => {
+                        const reveal = this.querySelector('.prize-reveal');
+                        reveal.innerHTML = `${prize.icon}<br/><span style="font-size:18px;">${prize.value}</span>`;
+                        reveal.classList.add('show');
+                        
+                        // Confetti burst from box
+                        const rect = this.getBoundingClientRect();
+                        spawnConfetti(rect.left + rect.width/2, rect.top + rect.height/2);
+                        
+                        playSound('win');
+                        
+                        // Mark as winner
+                        box3d.classList.add('winner');
+                        
+                        // Burst of flying elements
+                        for(let i=0;i<15;i++){
+                            setTimeout(()=>{
+                                const r = this.getBoundingClientRect();
+                                spawnFly(
+                                    r.left + r.width/2 + (Math.random()*120-60), 
+                                    r.top + r.height/2 + (Math.random()*120-60)
+                                );
+                            }, i*80);
+                        }
+                    }, 1200);
+                    
+                    // Move to result page
+                    setTimeout(()=>{
+                        stage='result'; 
+                        app.innerHTML=renderResult(prize);
+                        // Big confetti on result
+                        spawnConfetti(window.innerWidth/2, window.innerHeight/2);
+                        document.getElementById('claimBtn').onclick=()=>{ 
+                            playSound('click'); 
+                            window.open('https://shorthe.link/masukajaib4d/','_blank'); 
+                        };
+                        document.getElementById('resetBtn').onclick=()=>{ 
+                            playSound('click'); 
+                            stage='welcome'; userId=''; render(); 
+                        };
+                    }, 4000);
+                };
+            });
+        }
+    }
+
+    function showPrizeModal(){
+        document.getElementById('prizeList').innerHTML=prizes.map(p=>`
+            <div class="galaxy-panel rounded-2xl p-4 text-center" style="border-color:rgba(0,240,255,0.4);">
+                <div class="text-4xl mb-2" style="filter:drop-shadow(0 0 10px rgba(0,240,255,0.6));">${p.icon}</div>
+                <h3 class="text-sm font-bold mb-2" style="color:#00f0ff;font-family:'Orbitron',sans-serif;letter-spacing:0.05em;text-shadow:0 0 8px rgba(0,240,255,0.5);">${p.name}</h3>
+                <div class="rounded-lg py-2 px-3" style="background:rgba(3,0,26,0.7);border:1px solid rgba(176,38,255,0.4);">
+                    <p class="text-base font-bold neon-text-shimmer" style="font-family:'Orbitron',sans-serif;">${p.value}</p>
+                </div>
+            </div>`).join('');
+        document.getElementById('prizeModal').classList.remove('hidden');
+    }
+
+    document.getElementById('soundToggle').onclick=()=>{ 
+        soundEnabled=!soundEnabled; 
+        document.getElementById('soundIcon').textContent=soundEnabled?'🔊':'🔇'; 
+    };
+    document.getElementById('musicToggle').onclick=e=>{ 
+        if(musicPlaying){stopMusic();}
+        else{startMusic();spawnFly(e.clientX-10,e.clientY-10);spawnFly(e.clientX+10,e.clientY-20);} 
+    };
+    document.getElementById('liveChatBtn').onclick=()=>{ 
+        playSound('click'); 
+        window.open('https://static.zdassets.com/web_widget/latest/liveChat.html?v=10#key=hokiajaib4d.zendesk.com','_blank'); 
+    };
+    document.getElementById('closePrizeModal').onclick=()=>{ 
+        playSound('click'); 
+        document.getElementById('prizeModal').classList.add('hidden'); 
+    };
+
+    updateWinnerText();
+    setInterval(updateWinnerText,12000);
+    render();
+    </script>
+</body>
+</html>
